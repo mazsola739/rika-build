@@ -42,6 +42,7 @@ Every guild, quest, merchant and pact in it is made-up sample data that lives in
 - **Look and feel**
   - Two colour palettes, each in light, dark or system mode.
   - Its own set of fairy-tale line icons and an English date picker with a calendar.
+  - The tale takes place in 1426: the app's clock runs 600 years behind, and the months have fairy-tale names (Frostmoon … Starnight).
   - Default wish type and cart arrival type in the Spellbook.
   - Two realms with data of their own.
   - Side menu, bottom navigation, toasts, skeleton loaders and confirm dialogs.

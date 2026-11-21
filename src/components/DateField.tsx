@@ -39,7 +39,7 @@ const clamp = (iso: string, min?: string, max?: string) => {
 
 /**
  * Date field with its own English calendar, so the app never shows the browser's date input
- * in the computer's language. Values are ISO dates ("2026-11-21") or null.
+ * in the computer's language. Values are ISO dates ("1426-11-21") or null.
  */
 export function DateField({
   label,

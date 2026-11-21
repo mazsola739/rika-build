@@ -8,7 +8,7 @@ import type { Database } from './types'
  */
 
 // Every project page on mazsola739.github.io shares one localStorage, so the keys carry the app name.
-const DB_KEY = 'rika-build:db.v2'
+const DB_KEY = 'rika-build:db.v4'
 const PHOTO_KEY = 'rika-build:photos.v1'
 
 let db: Database | null = null
