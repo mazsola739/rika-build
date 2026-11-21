@@ -14,6 +14,24 @@ describe('landing page', () => {
   })
 })
 
+describe('side menu', () => {
+  it('links out to the portfolio and the source code in a new tab', async () => {
+    const user = userEvent.setup()
+    renderApp('/requisitions')
+    await user.click(await screen.findByRole('button', { name: 'Open menu' }))
+    const menu = screen.getByRole('navigation', { name: 'Main menu' })
+
+    const portfolio = within(menu).getByRole('link', { name: /^Portfolio.*new tab/ })
+    expect(portfolio).toHaveAttribute('href', 'https://mazsola739.github.io/mazsola739/')
+    expect(portfolio).toHaveAttribute('target', '_blank')
+    expect(portfolio).toHaveAttribute('rel', 'noreferrer')
+
+    const source = within(menu).getByRole('link', { name: /^Source code.*new tab/ })
+    expect(source).toHaveAttribute('href', 'https://github.com/mazsola739/rika-build')
+    expect(source).toHaveAttribute('target', '_blank')
+  })
+})
+
 describe('wish scrolls dashboard', () => {
   it('lists wish scrolls and filters by tab', async () => {
     const user = userEvent.setup()

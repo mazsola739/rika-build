@@ -147,6 +147,26 @@ export const MagicHourglass = (props: IconProps) => (
   </Icon>
 )
 
+/** An arched door out of the tale, to the rest of Rika's projects. */
+export const MagicDoor = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 21h14" />
+    <path d="M6 21V10.5a5 5 0 0 1 10 0V21" />
+    <path d="M9 13.5v-3a2 2 0 0 1 4 0v3" />
+    <circle cx="13.6" cy="17" r="0.5" />
+    <Sparkle x={19.6} y={4.4} s={2.6} />
+  </Icon>
+)
+
+/** Code brackets around a sparkle: the spell the app is written in. */
+export const CodeRunes = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M7.5 6.5 2.5 12l5 5.5" />
+    <path d="M16.5 6.5l5 5.5-5 5.5" />
+    <Sparkle x={12} y={12} s={3.4} />
+  </Icon>
+)
+
 /* ---------- Characters ---------- */
 
 export const WizardHat = (props: IconProps) => (

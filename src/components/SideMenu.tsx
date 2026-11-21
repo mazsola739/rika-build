@@ -4,12 +4,15 @@ import { useCurrentUser } from '../api/hooks'
 import {
   Castle,
   Close,
+  CodeRunes,
   CoveredWagon,
   FlagTower,
   type IconComponent,
+  MagicDoor,
   MagicWand,
   Scroll,
 } from '../icons'
+import { PORTFOLIO_URL, REPO_URL } from '../site'
 import styles from './SideMenu.module.css'
 
 interface SideMenuState {
@@ -51,6 +54,12 @@ const items: { to: string; label: string; icon: IconComponent; end?: boolean }[]
   { to: '/grn', label: 'Cart arrivals', icon: CoveredWagon },
   { to: '/company', label: 'Switch guild', icon: FlagTower },
   { to: '/settings', label: 'Spellbook', icon: MagicWand },
+]
+
+/** Ways out of the tale: they open in a new tab, so the demo stays where it was. */
+const outside: { href: string; label: string; hint: string; icon: IconComponent }[] = [
+  { href: PORTFOLIO_URL, label: 'Portfolio', hint: "Rika's other projects", icon: MagicDoor },
+  { href: REPO_URL, label: 'Source code', hint: 'rika-build on GitHub', icon: CodeRunes },
 ]
 
 function SideMenu() {
@@ -96,6 +105,26 @@ function SideMenu() {
                 <Icon size={22} />
                 <span>{label}</span>
               </NavLink>
+            </li>
+          ))}
+        </ul>
+        <ul className={styles.outside}>
+          {outside.map(({ href, label, hint, icon: Icon }) => (
+            <li key={href}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.link}
+                tabIndex={isOpen ? 0 : -1}
+              >
+                <Icon size={22} />
+                <span className={styles.linkText}>
+                  {label}
+                  <small>{hint}</small>
+                </span>
+                <span className={styles.srOnly}> (opens in a new tab)</span>
+              </a>
             </li>
           ))}
         </ul>

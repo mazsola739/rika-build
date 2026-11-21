@@ -21,6 +21,18 @@ Every guild, quest, merchant and pact in it is made-up sample data that lives in
 | Arrival · Send back     | Delivery · Return             |
 | Sketch · Sealed         | Draft · Submitted             |
 
+## Background
+
+From 2021 to 2022 I worked on a client project: a mobile app for construction sites, where site
+staff requested materials and plant hire from their phones and recorded deliveries against purchase
+orders. I liked that project, but its code, design and data belong to the client, so I can't show
+it.
+
+RikaBuild is my portfolio version of it. In 2026 I rebuilt it from scratch, from what I remembered
+of the workflow: every line of code is new, and the design, the icons and the landing illustration
+are my own. The fairy tale replaced every real name. Nothing in this repository comes from the
+original app: no code, no design, no images and no data.
+
 ## Features
 
 - **Wish scrolls**
@@ -46,6 +58,7 @@ Every guild, quest, merchant and pact in it is made-up sample data that lives in
   - Default wish type and cart arrival type in the Spellbook.
   - Two realms with data of their own.
   - Side menu, bottom navigation, toasts, skeleton loaders and confirm dialogs.
+  - Links to my portfolio and to this repository at the bottom of the side menu; they open in a new tab.
   - Works with the keyboard and with screen readers.
 
 ## Stack
@@ -86,6 +99,7 @@ src/
   features/     landing, requisitions, grn, settings
   theme/        design tokens (tokens.css) and the theme state
   test/         test setup and a helper that renders the whole app at a route
+  site.ts       links to my portfolio and to this repository
 ```
 
 Every colour, font size and shadow comes from the `--rb-*` variables in `src/theme/tokens.css`.

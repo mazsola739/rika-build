@@ -33,6 +33,7 @@
   padding-top: var(--rb-safe-top, 0px);
   background: var(--rb-surface);
   color: var(--rb-text);
+  overflow-y: auto;
   box-shadow: var(--rb-shadow-raised);
   transform: translateX(-102%);
   transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -122,4 +123,36 @@
 
 .active svg {
   color: var(--rb-primary-text);
+}
+
+/* Links out of the app sit at the bottom of the panel. */
+.outside {
+  margin-top: auto;
+  padding: 8px 0 calc(8px + var(--rb-safe-bottom, 0px));
+  border-top: 1px solid var(--rb-line);
+}
+
+.outside .link {
+  min-height: 60px;
+}
+
+.linkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.linkText small {
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-regular);
+  color: var(--rb-text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
