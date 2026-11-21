@@ -1,0 +1,100 @@
+.sortBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 8px 16px;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--rb-text);
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-semibold);
+}
+
+.orderButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--rb-primary-text);
+}
+
+.orderButton:active,
+.sortButton:active {
+  background: var(--rb-surface-pressed);
+}
+
+.filterButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--rb-tap);
+  height: var(--rb-tap);
+  border-radius: 50%;
+  color: inherit;
+}
+
+.filterButton:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--rb-on-primary);
+  color: var(--rb-primary);
+  font-size: 10px;
+  font-weight: var(--rb-weight-bold);
+  line-height: 17px;
+}
+
+.resetButton {
+  min-width: var(--rb-tap);
+  height: var(--rb-tap);
+  padding: 0 8px;
+  color: var(--rb-primary-text);
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-bold);
+}
+
+.filterBody {
+  min-height: 0;
+}
+
+.rowValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rb-text-muted);
+  font-size: var(--rb-fs-small);
+}
+
+.countBadge {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--rb-primary);
+  color: var(--rb-on-primary);
+  font-weight: var(--rb-weight-bold);
+  line-height: 22px;
+  text-align: center;
+}
+
+.filterFooter {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px;
+  background: var(--rb-surface);
+  border-top: 1px solid var(--rb-line);
+}

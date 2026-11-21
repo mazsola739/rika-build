@@ -1,0 +1,171 @@
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--rb-field-border);
+  border-radius: var(--rb-radius);
+  background: var(--rb-surface);
+  text-align: left;
+  color: var(--rb-icon);
+}
+
+.select:disabled {
+  background: var(--rb-surface-2);
+  cursor: default;
+}
+
+.select[data-invalid="true"] {
+  border-color: var(--rb-danger);
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--rb-focus);
+  box-shadow: 0 0 0 1px var(--rb-focus);
+}
+
+.value,
+.placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--rb-fs-body);
+}
+
+.value {
+  color: var(--rb-text-strong);
+  font-weight: var(--rb-weight-semibold);
+}
+
+.placeholder {
+  color: var(--rb-text-placeholder);
+}
+
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--rb-surface);
+  color: var(--rb-icon);
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.search input {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--rb-field-border);
+  border-radius: var(--rb-radius);
+  background: var(--rb-bg);
+  color: var(--rb-text);
+}
+
+.search input:focus {
+  outline: none;
+  border-color: var(--rb-focus);
+}
+
+.noMatches {
+  padding: 24px 20px;
+  color: var(--rb-text-muted);
+  font-size: var(--rb-fs-small);
+}
+
+.cardToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.toggleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 86px;
+  border: 1.5px solid var(--rb-line);
+  border-radius: var(--rb-radius);
+  background: var(--rb-surface);
+  color: var(--rb-icon);
+  font-size: var(--rb-fs-body);
+  font-weight: var(--rb-weight-semibold);
+  box-shadow: var(--rb-shadow-card);
+  cursor: pointer;
+}
+
+.toggleCard[data-checked="true"] {
+  border-color: var(--rb-primary-text);
+  background: var(--rb-primary-soft);
+  color: var(--rb-primary-text);
+}
+
+.toggleCard:has(:focus-visible) {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: 2px;
+}
+
+.switchRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-semibold);
+  color: var(--rb-text);
+  cursor: pointer;
+}
+
+.switchRow input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switchTrack {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--rb-field-border);
+  transition: background 160ms ease;
+}
+
+.switchTrack::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 160ms ease;
+}
+
+.switchRow input:checked + .switchTrack {
+  background: var(--rb-primary);
+}
+
+.switchRow input:checked + .switchTrack::after {
+  transform: translateX(18px);
+}
+
+.switchRow input:focus-visible + .switchTrack {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: 2px;
+}

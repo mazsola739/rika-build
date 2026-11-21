@@ -1,0 +1,63 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--rb-bg);
+  color: var(--rb-text);
+  font-family: var(--rb-font);
+  font-size: var(--rb-fs-body);
+}
+
+.screen {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+/* The bottom nav already sits above the home indicator. */
+.screen[data-nav="true"] {
+  --rb-safe-bottom: 0px;
+}
+
+.bottomNav {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-bottom: var(--rb-safe-bottom, 0px);
+  background: var(--rb-surface);
+  border-top: 1px solid var(--rb-line);
+  animation: slide-up 200ms ease-out;
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  color: var(--rb-icon);
+  text-decoration: none;
+  font-size: var(--rb-fs-caption);
+  font-weight: var(--rb-weight-bold);
+}
+
+.navItem[aria-current="page"] {
+  color: var(--rb-primary-text);
+}
+
+.navItem:focus-visible {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: -4px;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}

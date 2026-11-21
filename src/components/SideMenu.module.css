@@ -1,0 +1,125 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.root[data-open="true"] {
+  pointer-events: auto;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--rb-scrim);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.root[data-open="true"] .scrim {
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 82%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--rb-safe-top, 0px);
+  background: var(--rb-surface);
+  color: var(--rb-text);
+  box-shadow: var(--rb-shadow-raised);
+  transform: translateX(-102%);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.root[data-open="true"] .panel {
+  transform: none;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 12px 20px 20px;
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rb-primary);
+  color: var(--rb-on-primary);
+  font-weight: var(--rb-weight-bold);
+}
+
+.profileText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profileText strong {
+  font-size: var(--rb-fs-body);
+  color: var(--rb-text-strong);
+}
+
+.profileText span {
+  font-size: var(--rb-fs-small);
+  color: var(--rb-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--rb-tap);
+  height: var(--rb-tap);
+  color: var(--rb-icon);
+}
+
+.list {
+  padding: 8px 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 20px;
+  color: var(--rb-text);
+  text-decoration: none;
+  font-size: var(--rb-fs-body);
+  font-weight: var(--rb-weight-semibold);
+}
+
+.link svg {
+  color: var(--rb-icon);
+}
+
+.link:active {
+  background: var(--rb-surface-pressed);
+}
+
+.active {
+  color: var(--rb-primary-text);
+  background: var(--rb-primary-soft);
+}
+
+.active svg {
+  color: var(--rb-primary-text);
+}

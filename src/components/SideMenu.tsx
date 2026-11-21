@@ -1,0 +1,105 @@
+import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
+import { NavLink, useLocation } from 'react-router'
+import { useCurrentUser } from '../api/hooks'
+import {
+  Castle,
+  Close,
+  CoveredWagon,
+  FlagTower,
+  type IconComponent,
+  MagicWand,
+  Scroll,
+} from '../icons'
+import styles from './SideMenu.module.css'
+
+interface SideMenuState {
+  isOpen: boolean
+  open: () => void
+  close: () => void
+}
+
+const SideMenuContext = createContext<SideMenuState | null>(null)
+
+export function SideMenuProvider({ children }: { children: ReactNode }) {
+  // The menu belongs to the page it was opened on, so any navigation closes it.
+  const { pathname } = useLocation()
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const isOpen = openOn === pathname
+
+  const value = useMemo(
+    () => ({ isOpen, open: () => setOpenOn(pathname), close: () => setOpenOn(null) }),
+    [isOpen, pathname],
+  )
+
+  return (
+    <SideMenuContext.Provider value={value}>
+      {children}
+      <SideMenu />
+    </SideMenuContext.Provider>
+  )
+}
+
+export function useSideMenu() {
+  const context = useContext(SideMenuContext)
+  if (!context) throw new Error('useSideMenu must be used inside SideMenuProvider')
+  return context
+}
+
+const items: { to: string; label: string; icon: IconComponent; end?: boolean }[] = [
+  { to: '/', label: 'Great hall', icon: Castle, end: true },
+  { to: '/requisitions', label: 'Wish scrolls', icon: Scroll },
+  { to: '/grn', label: 'Cart arrivals', icon: CoveredWagon },
+  { to: '/company', label: 'Switch guild', icon: FlagTower },
+  { to: '/settings', label: 'Spellbook', icon: MagicWand },
+]
+
+function SideMenu() {
+  const { isOpen, close } = useSideMenu()
+  const { data: user } = useCurrentUser()
+
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, close])
+
+  return (
+    <div className={styles.root} data-open={isOpen} aria-hidden={!isOpen}>
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: tapping outside is a pointer shortcut; Escape and the close button cover the keyboard */}
+      <div className={styles.scrim} onClick={close} />
+      <nav className={styles.panel} aria-label="Main menu">
+        <div className={styles.profile}>
+          <div className={styles.avatar} aria-hidden>
+            {user?.initials ?? ''}
+          </div>
+          <div className={styles.profileText}>
+            <strong>{user?.name}</strong>
+            <span>{user?.companyName}</span>
+          </div>
+          <button type="button" className={styles.close} onClick={close} aria-label="Close menu">
+            <Close size={22} />
+          </button>
+        </div>
+        <ul className={styles.list}>
+          {items.map(({ to, label, icon: Icon, end }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
+                tabIndex={isOpen ? 0 : -1}
+                onClick={close}
+              >
+                <Icon size={22} />
+                <span>{label}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  )
+}

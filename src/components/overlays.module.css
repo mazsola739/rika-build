@@ -1,0 +1,368 @@
+.overlayRoot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.overlayRoot > * {
+  pointer-events: auto;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--rb-scrim);
+}
+
+/* ---------- Sheet ---------- */
+
+.sheetRoot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheetRoot .scrim {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.sheetRoot[data-open="true"] .scrim {
+  opacity: 1;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 88%;
+  padding-bottom: var(--rb-safe-bottom, 0px);
+  border-radius: 16px 16px 0 0;
+  background: var(--rb-surface);
+  color: var(--rb-text);
+  box-shadow: var(--rb-shadow-raised);
+  transform: translateY(100%);
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sheet[data-height="tall"] {
+  height: 82%;
+}
+
+.sheetRoot[data-open="true"] .sheet {
+  transform: none;
+}
+
+.grabber {
+  width: 40px;
+  height: 4px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: var(--rb-line);
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.sheetHeader h2 {
+  flex: 1;
+  text-align: center;
+  font-size: var(--rb-fs-heading);
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-strong);
+}
+
+.sheetIcon,
+.sheetIconSpacer {
+  display: grid;
+  place-items: center;
+  width: var(--rb-tap);
+  height: var(--rb-tap);
+  color: var(--rb-icon);
+}
+
+.sheetBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Options ---------- */
+
+.optionGroup {
+  padding-bottom: 8px;
+}
+
+.optionGroupLabel {
+  padding: 14px 20px 6px;
+  font-size: var(--rb-fs-caption);
+  font-weight: var(--rb-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rb-text-muted);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.option:active:not(:disabled) {
+  background: var(--rb-surface-pressed);
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionTitle {
+  font-size: var(--rb-fs-body);
+  font-weight: var(--rb-weight-semibold);
+  color: var(--rb-text-strong);
+}
+
+.optionSubtitle {
+  font-size: var(--rb-fs-small);
+  color: var(--rb-text-muted);
+}
+
+.optionCheck {
+  flex: 0 0 auto;
+  color: var(--rb-primary-text);
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  padding: 8px 0;
+}
+
+.action {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px;
+  text-align: left;
+  font-size: var(--rb-fs-body);
+  font-weight: var(--rb-weight-semibold);
+  color: var(--rb-text-strong);
+}
+
+.action[data-tone="danger"] {
+  color: var(--rb-danger);
+}
+
+.action[data-tone="muted"] {
+  color: var(--rb-text-muted);
+}
+
+.action:disabled {
+  color: var(--rb-text-disabled);
+  cursor: default;
+}
+
+.action:active:not(:disabled) {
+  background: var(--rb-surface-pressed);
+}
+
+/* ---------- Dialog ---------- */
+
+.dialogRoot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px 16px;
+  border-radius: var(--rb-radius-lg);
+  background: var(--rb-surface);
+  color: var(--rb-text);
+  box-shadow: var(--rb-shadow-raised);
+  animation: pop 160ms ease-out;
+}
+
+.dialog h2 {
+  font-size: var(--rb-fs-heading);
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-strong);
+}
+
+.dialog p {
+  margin-top: 8px;
+  font-size: var(--rb-fs-body);
+  color: var(--rb-text-muted);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Toasts ---------- */
+
+.toasts {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(96px + var(--rb-safe-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--rb-radius-lg);
+  background: var(--rb-text-strong);
+  color: var(--rb-surface);
+  text-align: left;
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-semibold);
+  box-shadow: var(--rb-shadow-raised);
+  animation: toast-in 200ms ease-out;
+}
+
+.toast svg {
+  flex: 0 0 auto;
+}
+
+.toast[data-type="success"] svg {
+  color: var(--rb-success);
+}
+
+.toast[data-type="warning"] svg {
+  color: var(--rb-warning);
+}
+
+.toast[data-type="error"] svg {
+  color: var(--rb-danger);
+}
+
+.toast[data-type="info"] svg {
+  color: var(--rb-info);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Status screens ---------- */
+
+.statusScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  text-align: center;
+  background: var(--rb-bg);
+  color: var(--rb-text);
+  animation: fade 160ms ease-out;
+}
+
+.statusScreen h2 {
+  font-size: var(--rb-fs-title);
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-strong);
+  margin-bottom: 12px;
+}
+
+.statusScreen p {
+  font-size: var(--rb-fs-body);
+  color: var(--rb-text-muted);
+}
+
+.statusScreen > button {
+  min-width: 220px;
+}
+
+.successIcon {
+  color: var(--rb-success);
+}
+
+.spin {
+  color: var(--rb-primary-text);
+  animation: tilt 1.6s ease-in-out infinite;
+}
+
+.or {
+  font-size: var(--rb-fs-small);
+  color: var(--rb-text-muted);
+}
+
+@keyframes tilt {
+  0%,
+  40% {
+    transform: rotate(0);
+  }
+  60%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

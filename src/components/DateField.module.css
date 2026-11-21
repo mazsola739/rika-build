@@ -1,0 +1,87 @@
+.calendar {
+  padding: 4px 16px calc(16px + var(--rb-safe-bottom, 0px));
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.head h3 {
+  font-size: var(--rb-fs-heading);
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-strong);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rb-tap);
+  height: var(--rb-tap);
+  border-radius: 50%;
+  color: var(--rb-primary-text);
+}
+
+.nav:disabled {
+  color: var(--rb-text-disabled);
+  cursor: default;
+}
+
+.nav:focus-visible,
+.day:focus-visible {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: 1px;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.weekdays span {
+  padding: 4px 0;
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-semibold);
+  color: var(--rb-text-muted);
+}
+
+.day {
+  height: 42px;
+  border-radius: var(--rb-radius-lg);
+  font-size: var(--rb-fs-body);
+  color: var(--rb-text);
+}
+
+.day:not(:disabled):hover {
+  background: var(--rb-primary-soft);
+}
+
+.day[aria-current="date"] {
+  box-shadow: inset 0 0 0 1.5px var(--rb-primary-text);
+  color: var(--rb-primary-text);
+  font-weight: var(--rb-weight-bold);
+}
+
+.day[aria-pressed="true"] {
+  background: var(--rb-primary);
+  color: var(--rb-on-primary);
+  font-weight: var(--rb-weight-bold);
+}
+
+.day:disabled {
+  color: var(--rb-text-disabled);
+  cursor: default;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
