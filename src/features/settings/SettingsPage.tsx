@@ -4,25 +4,12 @@ import type { AppDefaults } from '../../api/types'
 import { useConfirm, useNotify } from '../../components/overlays'
 import { Page } from '../../components/Page'
 import { Button, RadioOption, SectionTitle } from '../../components/ui'
-import { FairyPalette, StarMoon, Sun, SunAndMoon } from '../../icons'
-import { type ModePreference, type Palette, useTheme } from '../../theme/ThemeContext'
+import { FairyPalette, type IconComponent, StarMoon, Sun, SunAndMoon } from '../../icons'
+import { type ModePreference, useTheme } from '../../theme/ThemeContext'
 import { methodLabel, typeLabel } from '../shared/labels'
 import styles from './SettingsPage.module.css'
 
-const palettes: { value: Palette; label: string; swatches: string[] }[] = [
-  {
-    value: 'petrol',
-    label: 'Petrol',
-    swatches: ['#3483CA', '#0067A7', '#4A408C', '#7C8C14', '#F69402'],
-  },
-  {
-    value: 'teal',
-    label: 'Teal',
-    swatches: ['#3483CA', '#0D7CBB', '#4A408C', '#7C8C14', '#F69402'],
-  },
-]
-
-const modes: { value: ModePreference; label: string; icon: typeof Sun }[] = [
+const modes: { value: ModePreference; label: string; icon: IconComponent }[] = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: StarMoon },
   { value: 'system', label: 'System', icon: SunAndMoon },
@@ -30,7 +17,7 @@ const modes: { value: ModePreference; label: string; icon: typeof Sun }[] = [
 
 export function SettingsPage() {
   const id = useId()
-  const { palette, setPalette, modePreference, setModePreference } = useTheme()
+  const { modePreference, setModePreference } = useTheme()
   const { data: saved } = useDefaults()
   const saveDefaults = useSaveDefaults()
   const resetDemo = useResetDemo()
@@ -69,28 +56,8 @@ export function SettingsPage() {
       <SectionTitle>Appearance</SectionTitle>
       <div className={styles.group}>
         <p className={styles.groupLabel}>
-          <FairyPalette size={16} /> Colour palette
+          <FairyPalette size={16} /> Theme
         </p>
-        <div className={styles.palettes} role="radiogroup" aria-label="Colour palette">
-          {palettes.map((option) => (
-            <RadioOption
-              key={option.value}
-              name={`${id}-palette`}
-              checked={palette === option.value}
-              className={styles.palette}
-              onChange={() => setPalette(option.value)}
-            >
-              <span className={styles.swatches} aria-hidden>
-                {option.swatches.map((color) => (
-                  <span key={color} style={{ background: color }} />
-                ))}
-              </span>
-              <span>{option.label}</span>
-            </RadioOption>
-          ))}
-        </div>
-
-        <p className={styles.groupLabel}>Theme</p>
         <div className={styles.segmented} role="radiogroup" aria-label="Theme">
           {modes.map(({ value, label, icon: Icon }) => (
             <RadioOption

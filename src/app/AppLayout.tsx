@@ -8,12 +8,12 @@ import styles from './AppLayout.module.css'
 const BOTTOM_NAV_ROUTES = ['/requisitions', '/grn']
 
 export function AppLayout() {
-  const { palette, mode } = useTheme()
+  const { mode } = useTheme()
   const { pathname } = useLocation()
   const showNav = BOTTOM_NAV_ROUTES.includes(pathname.replace(/\/$/, ''))
 
   return (
-    <div className={`rb-theme ${styles.root}`} data-palette={palette} data-mode={mode}>
+    <div className={`rb-theme ${styles.root}`} data-mode={mode}>
       <OverlayRootProvider>
         <ToastProvider>
           <ConfirmProvider>

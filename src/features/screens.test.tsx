@@ -71,15 +71,22 @@ describe('new wish', () => {
 })
 
 describe('spellbook', () => {
-  it('switches palette and theme mode', async () => {
+  it('switches between light and dark mode', async () => {
     const user = userEvent.setup()
     const { container } = renderApp('/settings')
     const root = container.querySelector('.rb-theme')
-    expect(root).toHaveAttribute('data-palette', 'petrol')
+    expect(root).toHaveAttribute('data-mode', 'light')
+    expect(root).not.toHaveAttribute('data-palette')
 
-    await user.click(await screen.findByRole('radio', { name: /Teal/ }))
-    await user.click(screen.getByRole('radio', { name: /Dark/ }))
-    expect(root).toHaveAttribute('data-palette', 'teal')
+    await user.click(await screen.findByRole('radio', { name: /Dark/ }))
     expect(root).toHaveAttribute('data-mode', 'dark')
+    await user.click(screen.getByRole('radio', { name: /Light/ }))
+    expect(root).toHaveAttribute('data-mode', 'light')
+  })
+
+  it('offers no colour palette switch any more', async () => {
+    renderApp('/settings')
+    expect(await screen.findByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument()
+    expect(screen.queryByRole('radiogroup', { name: 'Colour palette' })).not.toBeInTheDocument()
   })
 })

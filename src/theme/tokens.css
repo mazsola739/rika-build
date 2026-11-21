@@ -1,8 +1,9 @@
 /*
- * RikaBuild design tokens.
- * Two palettes ("petrol" and "teal"), each with a light and a dark mode.
+ * RikaBuild design tokens: one palette in a light and a dark mode.
+ * The colours come from the unicorn and butterfly pictures: wing blues, mane indigo,
+ * horn gold, leaf green, pinks and turquoise.
  * Components only use the semantic --rb-* variables below, never raw hex values,
- * so a palette can be tuned here without touching any component.
+ * so the look can be tuned here without touching any component.
  */
 
 .rb-theme {
@@ -10,24 +11,22 @@
   --rb-weight-regular: 400;
   --rb-weight-semibold: 600;
   --rb-weight-bold: 700;
-  --rb-radius: 4px;
-  --rb-radius-lg: 10px;
+  --rb-radius: 8px;
+  --rb-radius-lg: 14px;
   --rb-tap: 44px;
+
+  --rb-fs-title: 20px;
+  --rb-fs-heading: 17px;
+  --rb-fs-body: 16px;
+  --rb-fs-small: 13px;
+  --rb-fs-caption: 11px;
+
+  /* Soft shadows in the mane's midnight indigo. */
+  --rb-shadow-card: rgba(29, 26, 87, 0.08) 0 2px 10px;
+  --rb-shadow-raised: rgba(29, 26, 87, 0.18) 0 6px 18px;
 }
 
-/* ---------- Petrol (earlier palette) ---------- */
-
-.rb-theme[data-palette="petrol"] {
-  --rb-fs-title: 18px;
-  --rb-fs-heading: 16px;
-  --rb-fs-body: 15px;
-  --rb-fs-small: 12px;
-  --rb-fs-caption: 10px;
-  --rb-shadow-card: rgba(0, 0, 0, 0.06) 0 3px 15px;
-  --rb-shadow-raised: rgba(0, 0, 0, 0.16) 0 4px 14px;
-}
-
-.rb-theme[data-palette="petrol"][data-mode="light"] {
+.rb-theme[data-mode="light"] {
   color-scheme: light;
   --rb-primary: #3483ca;
   --rb-primary-strong: #2a6ca8;
@@ -47,7 +46,7 @@
   --rb-line: #dbf0fa;
   --rb-field-border: #8cbed8;
   --rb-icon: #3f90b9;
-  --rb-focus: #187cb5;
+  --rb-focus: #e34189;
   --rb-success: #7c8c14;
   --rb-success-soft: #ecf0d7;
   --rb-warning: #f69402;
@@ -55,8 +54,8 @@
   --rb-warning-text: #8a5300;
   --rb-danger: #e31858;
   --rb-danger-soft: #fee8f0;
-  --rb-info: #0067a7;
-  --rb-info-soft: #d9e8f1;
+  --rb-info: #53baee;
+  --rb-info-soft: #e5f5fd;
   --rb-accent: #4a408c;
   --rb-accent-soft: #e9e8f1;
   --rb-neutral: #418c9d;
@@ -64,7 +63,7 @@
   --rb-scrim: rgba(29, 26, 87, 0.45);
 }
 
-.rb-theme[data-palette="petrol"][data-mode="dark"] {
+.rb-theme[data-mode="dark"] {
   color-scheme: dark;
   --rb-primary: #3483ca;
   --rb-primary-strong: #2a6ca8;
@@ -84,7 +83,7 @@
   --rb-line: #283d4f;
   --rb-field-border: #355069;
   --rb-icon: #7eb7d3;
-  --rb-focus: #80b3d3;
+  --rb-focus: #fa86aa;
   --rb-success: #98aa22;
   --rb-success-soft: #334234;
   --rb-warning: #fbc347;
@@ -92,97 +91,14 @@
   --rb-warning-text: #fce29e;
   --rb-danger: #fa86aa;
   --rb-danger-soft: #49273f;
-  --rb-info: #80b3d3;
-  --rb-info-soft: #1d2f3c;
+  --rb-info: #53baee;
+  --rb-info-soft: #1f3a4c;
   --rb-accent: #4a408c;
   --rb-accent-soft: #2d2162;
   --rb-neutral: #4c99a7;
   --rb-neutral-soft: #264351;
   --rb-scrim: rgba(29, 26, 87, 0.6);
-}
-
-/* ---------- Teal (later palette) ---------- */
-
-.rb-theme[data-palette="teal"] {
-  --rb-fs-title: 22px;
-  --rb-fs-heading: 17.6px;
-  --rb-fs-body: 16px;
-  --rb-fs-small: 12.8px;
-  --rb-fs-caption: 10px;
-  --rb-shadow-card: #3b4a7433 0 1px 4px;
-  --rb-shadow-raised: #3b4a7440 0 4px 12px;
-}
-
-.rb-theme[data-palette="teal"][data-mode="light"] {
-  color-scheme: light;
-  --rb-primary: #3483ca;
-  --rb-primary-strong: #2a6ca8;
-  --rb-primary-text: #2c70ae;
-  --rb-primary-soft: #e3f0fa;
-  --rb-on-primary: #ffffff;
-  --rb-bg: #f4fafd;
-  --rb-landing-bg: #d6eef9;
-  --rb-surface: #ffffff;
-  --rb-surface-2: #d6eef9;
-  --rb-surface-pressed: #eff8fd;
-  --rb-text: #2d2162;
-  --rb-text-strong: #1d1a57;
-  --rb-text-muted: #3b86ac;
-  --rb-text-placeholder: #347698;
-  --rb-text-disabled: #8cbed8;
-  --rb-line: #d6eef9;
-  --rb-field-border: #8cbed8;
-  --rb-icon: #3b86ac;
-  --rb-focus: #0d7cbb;
-  --rb-success: #7c8c14;
-  --rb-success-soft: #ecf0d7;
-  --rb-warning: #f69402;
-  --rb-warning-soft: #fce29e;
-  --rb-warning-text: #8a5300;
-  --rb-danger: #e31858;
-  --rb-danger-soft: #fee8f0;
-  --rb-info: #0075c9;
-  --rb-info-soft: #e5f1fa;
-  --rb-accent: #4a408c;
-  --rb-accent-soft: #e9e8f1;
-  --rb-neutral: #418c9d;
-  --rb-neutral-soft: #e2eff1;
-  --rb-scrim: rgba(29, 26, 87, 0.45);
-}
-
-.rb-theme[data-palette="teal"][data-mode="dark"] {
-  color-scheme: dark;
-  --rb-primary: #3483ca;
-  --rb-primary-strong: #2a6ca8;
-  --rb-primary-text: #78cdf5;
-  --rb-primary-soft: #244360;
-  --rb-on-primary: #ffffff;
-  --rb-bg: #17232e;
-  --rb-landing-bg: #2e455a;
-  --rb-surface: #1f2e3c;
-  --rb-surface-2: #263a4b;
-  --rb-surface-pressed: #263a4b;
-  --rb-text: #ffffff;
-  --rb-text-strong: #ffffff;
-  --rb-text-muted: #b8e1f4;
-  --rb-text-placeholder: #4194be;
-  --rb-text-disabled: #347698;
-  --rb-line: #395671;
-  --rb-field-border: #347698;
-  --rb-icon: #4194be;
-  --rb-focus: #37acc5;
-  --rb-success: #98aa22;
-  --rb-success-soft: #354437;
-  --rb-warning: #fbc347;
-  --rb-warning-soft: #4a4230;
-  --rb-warning-text: #fce29e;
-  --rb-danger: #fa86aa;
-  --rb-danger-soft: #4a2942;
-  --rb-info: #37acc5;
-  --rb-info-soft: #1c3339;
-  --rb-accent: #4a408c;
-  --rb-accent-soft: #2d2162;
-  --rb-neutral: #4c99a7;
-  --rb-neutral-soft: #284654;
-  --rb-scrim: rgba(29, 26, 87, 0.6);
+  /* On a dark page the indigo shadow needs more depth to show. */
+  --rb-shadow-card: rgba(8, 6, 30, 0.35) 0 2px 10px;
+  --rb-shadow-raised: rgba(8, 6, 30, 0.5) 0 6px 18px;
 }
