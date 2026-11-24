@@ -111,4 +111,5 @@ Every push to `main` is linted, type checked, tested, built and published by
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT License](LICENSE). The background picture of the landing page
+(`src/assets/landing-background.webp`) was made with AI and is not covered by it.
