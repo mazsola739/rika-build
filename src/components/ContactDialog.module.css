@@ -1,0 +1,81 @@
+/* The Contact me window, in the app's own look: a white (or night blue) card with soft corners. */
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 16px 20px 20px;
+  border: 0;
+  border-radius: var(--rb-radius-lg);
+  background: var(--rb-surface);
+  color: var(--rb-text);
+  font-family: var(--rb-font);
+  font-size: var(--rb-fs-body);
+  line-height: normal;
+  text-align: left;
+  box-shadow: var(--rb-shadow-raised);
+}
+
+.dialog::backdrop {
+  background: rgba(29, 26, 87, 0.6);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.title {
+  margin: 4px 0 0;
+  color: var(--rb-text-strong);
+  font-size: var(--rb-fs-title);
+  font-weight: var(--rb-weight-bold);
+}
+
+.lead {
+  margin: 4px 0 0;
+  color: var(--rb-text-muted);
+  font-size: var(--rb-fs-small);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--rb-tap);
+  height: var(--rb-tap);
+  margin: -6px -10px 0 0;
+  border-radius: var(--rb-radius);
+  color: var(--rb-icon);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--rb-focus);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The global field style must not show the spam trap. */
+.form input[hidden] {
+  display: none;
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: var(--rb-fs-small);
+}
+
+.note {
+  margin: 0;
+  color: var(--rb-text-muted);
+  font-size: var(--rb-fs-caption);
+  line-height: 1.5;
+}

@@ -8,13 +8,17 @@
 .stage {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
   background: radial-gradient(1200px 700px at 50% 35%, #262f37 0%, #14181d 70%), #14181d;
 }
 
 .sizer {
   position: relative;
+  flex: none;
 }
 
 .device {

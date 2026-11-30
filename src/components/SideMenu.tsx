@@ -10,9 +10,11 @@ import {
   type IconComponent,
   MagicDoor,
   MagicWand,
+  Owl,
   Scroll,
 } from '../icons'
 import { PORTFOLIO_URL, REPO_URL } from '../site'
+import { ContactDialog } from './ContactDialog'
 import styles from './SideMenu.module.css'
 
 interface SideMenuState {
@@ -56,7 +58,7 @@ const items: { to: string; label: string; icon: IconComponent; end?: boolean }[]
   { to: '/settings', label: 'Spellbook', icon: MagicWand },
 ]
 
-/** Ways out of the tale: they open in a new tab, so the demo stays where it was. */
+/** Ways out of the tale: they open in a new tab, so the demo stays where it was. Contact me follows. */
 const outside: { href: string; label: string; hint: string; icon: IconComponent }[] = [
   { href: PORTFOLIO_URL, label: 'Portfolio', hint: "Rika's other projects", icon: MagicDoor },
   { href: REPO_URL, label: 'Source code', hint: 'rika-build on GitHub', icon: CodeRunes },
@@ -65,6 +67,7 @@ const outside: { href: string; label: string; hint: string; icon: IconComponent 
 function SideMenu() {
   const { isOpen, close } = useSideMenu()
   const { data: user } = useCurrentUser()
+  const [contactOpen, setContactOpen] = useState(false)
 
   useEffect(() => {
     if (!isOpen) return
@@ -127,8 +130,23 @@ function SideMenu() {
               </a>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              className={styles.link}
+              tabIndex={isOpen ? 0 : -1}
+              onClick={() => setContactOpen(true)}
+            >
+              <Owl size={22} />
+              <span className={styles.linkText}>
+                Contact me
+                <small>Send Rika an owl</small>
+              </span>
+            </button>
+          </li>
         </ul>
       </nav>
+      <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   )
 }

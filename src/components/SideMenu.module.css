@@ -108,6 +108,12 @@
   font-weight: var(--rb-weight-semibold);
 }
 
+/* Contact me is a button among the links. */
+button.link {
+  width: 100%;
+  text-align: left;
+}
+
 .link svg {
   color: var(--rb-icon);
 }

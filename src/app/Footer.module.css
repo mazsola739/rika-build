@@ -1,0 +1,39 @@
+/* Under the drawn phone, on the dark stage: quiet text in the wing blue of the palette. */
+.footer {
+  flex: none;
+  padding-top: 20px;
+  color: #8fb3cc;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.link {
+  color: #b9dcf3;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: #ffffff;
+}
+
+.link:focus-visible {
+  outline: 2px solid #fa86aa;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
