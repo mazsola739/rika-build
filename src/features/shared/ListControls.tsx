@@ -89,7 +89,7 @@ export function SortBar<T extends string>({
 
 /* ---------- Filter sheet with drill-down panes ---------- */
 
-export interface FilterOption {
+interface FilterOption {
   value: string
   label: string
   subtitle?: string
@@ -104,7 +104,7 @@ export interface FilterSection {
   allValue?: string
 }
 
-export type FilterValues = Record<string, string | string[]>
+type FilterValues = Record<string, string | string[]>
 
 export function activeFilterCount(sections: FilterSection[], values: FilterValues): number {
   return sections.reduce((count, section) => {

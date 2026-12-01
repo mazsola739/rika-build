@@ -164,7 +164,7 @@ export function Option({
 
 /* ---------- Action sheet (the "⋯" menus) ---------- */
 
-export interface Action {
+interface Action {
   label: string
   onSelect: () => void
   tone?: 'default' | 'danger'

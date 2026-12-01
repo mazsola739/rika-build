@@ -3,7 +3,7 @@ import type { GrnMethod, ItemStatus, OrderLine, Requisition, RequisitionType } f
 
 /* ---------- Requisition status ---------- */
 
-export type StatusCounts = Record<ItemStatus, number> & { total: number }
+type StatusCounts = Record<ItemStatus, number> & { total: number }
 
 export function countStatuses(requisition: Pick<Requisition, 'items'>): StatusCounts {
   const counts: StatusCounts = {
@@ -62,7 +62,7 @@ export interface RequisitionFormValues {
   items: RequisitionFormItem[]
 }
 
-export interface RequisitionFormErrors {
+interface RequisitionFormErrors {
   companyId?: string
   projectId?: string
   requiredDate?: string
@@ -136,7 +136,7 @@ export function progressFor(line: OrderLine, method: GrnMethod, qty: number): nu
 
 /* ---------- GRN form validation ---------- */
 
-export interface GrnFormErrors {
+interface GrnFormErrors {
   reference?: string
   deliveryDate?: string
   lines?: string

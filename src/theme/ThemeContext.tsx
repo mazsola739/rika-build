@@ -3,7 +3,7 @@ import { createContext, type ReactNode, useContext, useEffect, useMemo, useState
 import { readStored, writeStored } from '../utils/storage'
 
 export type ModePreference = 'light' | 'dark' | 'system'
-export type Mode = 'light' | 'dark'
+type Mode = 'light' | 'dark'
 
 interface ThemeState {
   modePreference: ModePreference

@@ -3,7 +3,7 @@ export interface Workspace {
   name: string
 }
 
-export interface User {
+interface User {
   firstName: string
   lastName: string
   email: string
@@ -83,7 +83,7 @@ export interface Requisition {
   items: RequisitionItem[]
 }
 
-export interface RequisitionItemInput {
+interface RequisitionItemInput {
   itemCode: string
   qty: number
   onHireDate: string | null
@@ -122,7 +122,7 @@ export interface PurchaseOrder {
 
 export type GrnMethod = 'Delivery' | 'Return'
 
-export interface GrnLine {
+interface GrnLine {
   lineNumber: string
   qty: number
   /** Filled on submit so the details screen can show the quantities at that moment. */

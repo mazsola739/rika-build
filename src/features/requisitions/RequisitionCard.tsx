@@ -23,7 +23,7 @@ export const derivedStatusTone: Record<DerivedStatus, Tone> = {
   'In progress': 'warning',
 }
 
-export function StatusSummary({ requisition }: { requisition: RequisitionView }) {
+function StatusSummary({ requisition }: { requisition: RequisitionView }) {
   if (requisition.isDraft) return <Pill tone="neutral">{derivedStatusLabel.Draft}</Pill>
   const c = countStatuses(requisition)
   const approved = c.Approved + c.Quoted

@@ -9,7 +9,7 @@
 /** How far back the realm's clock runs. */
 export const REALM_YEARS_BACK = 600
 
-export const MONTHS = [
+const MONTHS = [
   'Frostmoon',
   'Snowmelt',
   'Seedmoon',
@@ -25,7 +25,7 @@ export const MONTHS = [
 ] as const
 
 /** Short month names for the list cards: "21 Mist". */
-export const SHORT_MONTHS = [
+const SHORT_MONTHS = [
   'Frost',
   'Snow',
   'Seed',

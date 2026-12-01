@@ -10,7 +10,7 @@ import { Field, RadioOption } from './ui'
 
 /* ---------- Select-like field that opens a sheet ---------- */
 
-export function SelectField({
+function SelectField({
   label,
   value,
   placeholder,

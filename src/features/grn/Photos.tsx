@@ -5,7 +5,7 @@ import { Button, RadioOption } from '../../components/ui'
 import { EnchantedFrame, MagicMirror } from '../../icons'
 import styles from './grn.module.css'
 
-export type PhotoKind = 'receipts' | 'items'
+type PhotoKind = 'receipts' | 'items'
 
 const kindLabel: Record<PhotoKind, string> = { receipts: 'Receipts', items: 'Wares' }
 

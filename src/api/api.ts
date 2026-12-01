@@ -71,7 +71,7 @@ export const switchWorkspace = (id: string) =>
     return id
   })
 
-export interface CurrentUser {
+interface CurrentUser {
   name: string
   initials: string
   email: string
@@ -92,7 +92,7 @@ export const getCurrentUser = () =>
     }
   })
 
-export function readDefaults(): AppDefaults {
+function readDefaults(): AppDefaults {
   return readStored<AppDefaults>(DEFAULTS_KEY, {
     requisitionType: 'Material',
     grnMethod: 'Delivery',
@@ -165,9 +165,6 @@ export const getCatalogItems = (options: { categoryKey?: string | null; search?:
     )
   })
 
-export const getCatalogItemsByCode = (codes: string[]) =>
-  respond<CatalogItem[]>(() => getDb().catalog.filter((item) => codes.includes(item.code)))
-
 /* ---------- Joined views ---------- */
 
 export interface RequisitionView extends Requisition {
@@ -184,7 +181,7 @@ function viewRequisition(r: Requisition): RequisitionView {
   }
 }
 
-export interface GrnView extends Grn {
+interface GrnView extends Grn {
   company: Company
   project: Project
   supplier: Supplier
@@ -221,7 +218,7 @@ function viewOrder(o: PurchaseOrder): OrderView {
 /* ---------- Requisitions ---------- */
 
 export type RequisitionTab = 'All' | 'Draft' | 'Ordered' | 'Approved' | 'Pending' | 'Rejected'
-export type SortOrder = 'asc' | 'desc'
+type SortOrder = 'asc' | 'desc'
 
 export interface RequisitionQuery {
   tab: RequisitionTab
