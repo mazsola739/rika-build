@@ -79,9 +79,9 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
       <div className={styles.top}>
         <div>
           <h2 id="contact-title" className={styles.title}>
-            Get in touch
+            Drop me a line
           </h2>
-          <p className={styles.lead}>Write me a message and I'll write back.</p>
+          <p className={styles.lead}>A question, an idea or just a hello – my inbox isn't picky.</p>
         </div>
         <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
           <Close size={22} />
@@ -107,15 +107,17 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
           aria-hidden="true"
           hidden
         />
-        <Button type="submit" block disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : 'Send message'}
-        </Button>
-        <p role="status" className={styles.status}>
-          {STATUS_TEXT[status]}
-        </p>
+        <div className={styles.actions}>
+          <p role="status" className={styles.status}>
+            {STATUS_TEXT[status]}
+          </p>
+          <Button type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message'}
+          </Button>
+        </div>
         <p className={styles.note}>
-          Your message reaches my inbox through Web3Forms. I only use your name and e-mail address
-          to write back to you.
+          Your message reaches me through Web3Forms. I only use your name and e-mail address to
+          reply.
         </p>
       </form>
     </dialog>

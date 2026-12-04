@@ -38,7 +38,7 @@ describe('side menu', () => {
     const menu = screen.getByRole('navigation', { name: 'Main menu' })
     await user.click(within(menu).getByRole('button', { name: /^Contact me/ }))
 
-    const dialog = screen.getByRole('dialog', { name: 'Get in touch' })
+    const dialog = screen.getByRole('dialog', { name: 'Drop me a line' })
     expect(within(dialog).getByRole('textbox', { name: 'Message' })).toBeInTheDocument()
     await user.click(within(dialog).getByRole('button', { name: 'Close' }))
     expect(dialog).not.toHaveAttribute('open')

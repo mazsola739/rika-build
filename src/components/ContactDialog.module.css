@@ -1,8 +1,12 @@
-/* The Contact me window, in the app's own look: a white (or night blue) card with soft corners. */
+/*
+ * The Contact me window, in the app's own look: a white (or night blue) card with soft corners,
+ * like the app's confirm dialog. It never scrolls: on a short screen the message box gives up
+ * its height first (down to about two lines), everything else keeps its size.
+ */
 .dialog {
   width: min(420px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
-  padding: 16px 20px 20px;
+  padding: 20px 20px 16px;
   border: 0;
   border-radius: var(--rb-radius-lg);
   background: var(--rb-surface);
@@ -12,6 +16,13 @@
   line-height: normal;
   text-align: left;
   box-shadow: var(--rb-shadow-raised);
+  overflow: hidden;
+}
+
+/* A flex column only while open: a closed <dialog> has to stay display: none. */
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .dialog::backdrop {
@@ -20,6 +31,7 @@
 
 .top {
   display: flex;
+  flex: none;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -29,9 +41,9 @@
 }
 
 .title {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--rb-text-strong);
-  font-size: var(--rb-fs-title);
+  font-size: var(--rb-fs-heading);
   font-weight: var(--rb-weight-bold);
 }
 
@@ -47,7 +59,7 @@
   place-items: center;
   width: var(--rb-tap);
   height: var(--rb-tap);
-  margin: -6px -10px 0 0;
+  margin: -12px -12px 0 0;
   border-radius: var(--rb-radius);
   color: var(--rb-icon);
 }
@@ -58,8 +70,25 @@
 
 .form {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 14px;
+  min-height: 0;
+}
+
+.form > * {
+  flex: none;
+}
+
+/* The message field and its box are the only parts that shrink. */
+.form > div:has(> textarea) {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.dialog .form textarea {
+  flex: 0 1 auto;
+  min-height: 2.5em;
 }
 
 /* The global field style must not show the spam trap. */
@@ -67,8 +96,16 @@
   display: none;
 }
 
+/* The status line sits left of the Send button, which keeps the app's usual button size. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 .status {
-  min-height: 1.4em;
+  flex: 1;
   margin: 0;
   font-size: var(--rb-fs-small);
 }
@@ -76,6 +113,6 @@
 .note {
   margin: 0;
   color: var(--rb-text-muted);
-  font-size: var(--rb-fs-caption);
-  line-height: 1.5;
+  font-size: 0.65rem;
+  line-height: 1.4;
 }

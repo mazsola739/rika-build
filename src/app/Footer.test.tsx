@@ -38,7 +38,7 @@ describe('footer', () => {
     renderFooter()
 
     await user.click(screen.getByRole('button', { name: 'Contact me' }))
-    const dialog = screen.getByRole('dialog', { name: 'Get in touch' })
+    const dialog = screen.getByRole('dialog', { name: 'Drop me a line' })
     await user.type(within(dialog).getByRole('textbox', { name: 'Name' }), 'Merlin')
     await user.type(within(dialog).getByRole('textbox', { name: 'E-mail' }), 'merlin@example.com')
     await user.type(within(dialog).getByRole('textbox', { name: 'Message' }), 'Nice castle!')
@@ -64,7 +64,7 @@ describe('footer', () => {
     renderFooter()
 
     await user.click(screen.getByRole('button', { name: 'Contact me' }))
-    const dialog = screen.getByRole('dialog', { name: 'Get in touch' })
+    const dialog = screen.getByRole('dialog', { name: 'Drop me a line' })
     await user.type(within(dialog).getByRole('textbox', { name: 'Name' }), 'Merlin')
     await user.type(within(dialog).getByRole('textbox', { name: 'E-mail' }), 'merlin@example.com')
     await user.type(within(dialog).getByRole('textbox', { name: 'Message' }), 'Hello')
