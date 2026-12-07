@@ -17,7 +17,7 @@ let photos: Record<string, string> | null = null
 export function getDb(): Database {
   if (!db) {
     const stored = readStored<Database | null>(DB_KEY, null)
-    db = stored && stored.version === 1 ? stored : createSeed()
+    db = stored && stored.version === 2 ? stored : createSeed()
   }
   return db
 }

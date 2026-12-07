@@ -339,7 +339,7 @@ function buildRequisitions(): Requisition[] {
   const t = today()
   const base = {
     workspaceId: 'ws-north',
-    createdBy: 'Rika Wandmaker',
+    createdBy: 'Pebble Moonmortar',
   }
   return [
     {
@@ -818,10 +818,10 @@ function buildGrns(): Grn[] {
 
 export function createSeed(): Database {
   return {
-    version: 1,
+    version: 2,
     user: {
-      firstName: 'Rika',
-      lastName: 'Wandmaker',
+      firstName: 'Pebble',
+      lastName: 'Moonmortar',
       email: 'demo@rika-build.app',
       organisation: 'RikaBuild',
     },
