@@ -1,7 +1,15 @@
-import { compareIso, today } from '../utils/date'
+import { addDays, compareIso, today } from '../utils/date'
 import { readStored, writeStored } from '../utils/storage'
 import { getDb, putPhoto, readPhoto, resetDb, saveDb } from './db'
-import { countStatuses, maxForLine, outstanding } from './logic'
+import {
+  type Basket,
+  canOrderItem,
+  countStatuses,
+  maxForLine,
+  nextHireAction,
+  outstanding,
+  priceBasket,
+} from './logic'
 import type {
   AppDefaults,
   CatalogItem,
@@ -11,6 +19,7 @@ import type {
   GrnMethod,
   ItemCategory,
   ItemStatus,
+  OrderPlacement,
   Project,
   PurchaseOrder,
   Requisition,
@@ -294,6 +303,8 @@ function buildItems(input: RequisitionInput, previous: Requisition | null) {
       offHireDate: input.type === 'Plant' ? entry.offHireDate : null,
       rejectionReason: null,
       orderNumber: null,
+      summonedOn: null,
+      releasedOn: null,
     }
   })
 }
@@ -374,6 +385,110 @@ export const deleteRequisition = (id: string) =>
     return id
   })
 
+/* ---------- Golems: summon and release ---------- */
+
+function changeHire(requisitionId: string, itemId: string, action: 'summon' | 'release') {
+  const requisition = findRequisition(requisitionId)
+  const item = findOrThrow(requisition.items, (i) => i.id === itemId, 'The ware')
+  if (nextHireAction(requisition.type, item) !== action)
+    throw new ApiError(
+      action === 'summon'
+        ? 'Only a golem in a pact that has not come yet can be summoned'
+        : 'Only a golem that is on the quest can be released',
+    )
+  if (action === 'summon') item.summonedOn = today()
+  else item.releasedOn = today()
+  saveDb()
+  return viewRequisition(requisition)
+}
+
+export const summonGolem = (requisitionId: string, itemId: string) =>
+  respond<RequisitionView>(() => changeHire(requisitionId, itemId, 'summon'))
+
+export const releaseGolem = (requisitionId: string, itemId: string) =>
+  respond<RequisitionView>(() => changeHire(requisitionId, itemId, 'release'))
+
+/* ---------- Ordering from merchants ---------- */
+
+export interface MerchantQuote extends Basket {
+  supplier: Supplier
+  deliveryDate: string
+}
+
+function orderableItems(requisition: Requisition, itemIds: string[]) {
+  if (requisition.isDraft) throw new ApiError('A sketch has to be sealed and blessed first')
+  const ids = new Set(itemIds)
+  const items = requisition.items.filter((item) => ids.has(item.id))
+  if (items.length !== ids.size) throw new ApiError('A ware is missing from the wish scroll')
+  if (items.length === 0) throw new ApiError('Choose at least one ware')
+  if (!items.every(canOrderItem)) throw new ApiError('Only blessed wares can be ordered')
+  return items
+}
+
+function quote(supplier: Supplier, items: Requisition['items']): MerchantQuote | null {
+  const offers = getDb().offers.filter((o) => o.supplierId === supplier.id)
+  const basket = priceBasket(items, offers)
+  if (!basket) return null
+  return { ...basket, supplier, deliveryDate: addDays(today(), basket.leadDays) }
+}
+
+/** Every merchant of the realm that carries all the chosen wares, the cheapest first. */
+export const getMerchantQuotes = (requisitionId: string, itemIds: string[]) =>
+  respond<MerchantQuote[]>(() => {
+    const items = orderableItems(findRequisition(requisitionId), itemIds)
+    return inWorkspace(getDb().suppliers)
+      .map((supplier) => quote(supplier, items))
+      .filter((q): q is MerchantQuote => q !== null)
+      .sort((a, b) => a.total - b.total || a.leadDays - b.leadDays)
+  })
+
+function nextOrderNumber(): string {
+  const db = getDb()
+  let number: string
+  do {
+    db.counters.order += 1
+    number = String(db.counters.order)
+  } while (db.orders.some((o) => o.number === number))
+  return number
+}
+
+/** Seals a pact with a merchant for blessed wares: from then on they are sent by owl. */
+export const placeOrder = (placement: OrderPlacement) =>
+  respond<OrderView>(() => {
+    const db = getDb()
+    const requisition = findRequisition(placement.requisitionId)
+    const items = orderableItems(requisition, placement.itemIds)
+    const supplier = inWorkspace(db.suppliers).find((s) => s.id === placement.supplierId)
+    if (!supplier) throw new ApiError('Unknown merchant')
+    const basket = quote(supplier, items)
+    if (!basket) throw new ApiError(`${supplier.name} does not carry every chosen ware`)
+
+    const order: PurchaseOrder = {
+      number: nextOrderNumber(),
+      workspaceId: requisition.workspaceId,
+      companyId: requisition.companyId,
+      projectId: requisition.projectId,
+      supplierId: supplier.id,
+      createdDate: today(),
+      deliveryDate: basket.deliveryDate,
+      lines: items.map((item, index) => ({
+        lineNumber: String(index + 1).padStart(3, '0'),
+        itemCode: item.itemCode,
+        description: item.description,
+        unit: item.unit,
+        qtyOrdered: item.qty,
+        qtyDelivered: 0,
+      })),
+    }
+    db.orders.push(order)
+    for (const item of items) {
+      item.status = 'Ordered'
+      item.orderNumber = order.number
+    }
+    saveDb()
+    return viewOrder(order)
+  })
+
 /* ---------- Orders ---------- */
 
 export interface OrderQuery {
@@ -396,6 +511,20 @@ export const searchOrders = (query: OrderQuery) =>
           o.lines.some((line) => maxForLine(line, query.method) > 0),
       )
       .sort((a, b) => compareIso(b.createdDate, a.createdDate))
+      .map(viewOrder),
+  )
+
+/** Pacts whose cart has not reached the quest yet: nothing has arrived on any line. */
+export const listCartsOnTheWay = (query: { supplierIds: string[]; projectIds: string[] }) =>
+  respond<OrderView[]>(() =>
+    inWorkspace(getDb().orders)
+      .filter(
+        (o) =>
+          o.lines.every((line) => line.qtyDelivered === 0) &&
+          (query.supplierIds.length === 0 || query.supplierIds.includes(o.supplierId)) &&
+          (query.projectIds.length === 0 || query.projectIds.includes(o.projectId)),
+      )
+      .sort((a, b) => compareIso(b.createdDate, a.createdDate) || b.number.localeCompare(a.number))
       .map(viewOrder),
   )
 

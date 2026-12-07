@@ -1,5 +1,14 @@
-import { today } from '../utils/date'
-import type { GrnMethod, ItemStatus, OrderLine, Requisition, RequisitionType } from './types'
+import { addDays, daysBetween, today } from '../utils/date'
+import type {
+  GrnMethod,
+  ItemStatus,
+  MerchantOffer,
+  OrderLine,
+  PurchaseOrder,
+  Requisition,
+  RequisitionItem,
+  RequisitionType,
+} from './types'
 
 /* ---------- Requisition status ---------- */
 
@@ -168,4 +177,104 @@ export function validateGrn(
   }
   if (total <= 0) errors.lines = 'Enter a received quantity for at least one ware'
   return errors
+}
+
+/* ---------- Ordering from merchants ---------- */
+
+/** Only blessed wares can be ordered: awaiting ones need a blessing first, the rest are done. */
+export const canOrderItem = (item: Pick<RequisitionItem, 'status'>) => item.status === 'Approved'
+
+interface BasketLine {
+  itemId: string
+  itemCode: string
+  description: string
+  unit: string
+  qty: number
+  price: number
+  total: number
+}
+
+export interface Basket {
+  lines: BasketLine[]
+  total: number
+  /** The slowest ware decides when the cart can leave, so the whole cart takes this long. */
+  leadDays: number
+}
+
+/**
+ * Prices a basket at one merchant. `null` when the merchant does not carry every ware:
+ * one pact goes to one merchant, so a partial basket can't be ordered there.
+ */
+export function priceBasket(
+  items: Pick<RequisitionItem, 'id' | 'itemCode' | 'description' | 'unit' | 'qty'>[],
+  offers: Pick<MerchantOffer, 'itemCode' | 'price' | 'leadDays'>[],
+): Basket | null {
+  if (items.length === 0) return null
+  const lines: BasketLine[] = []
+  let leadDays = 0
+  for (const item of items) {
+    const offer = offers.find((o) => o.itemCode === item.itemCode)
+    if (!offer) return null
+    leadDays = Math.max(leadDays, offer.leadDays)
+    lines.push({
+      itemId: item.id,
+      itemCode: item.itemCode,
+      description: item.description,
+      unit: item.unit,
+      qty: item.qty,
+      price: offer.price,
+      total: offer.price * item.qty,
+    })
+  }
+  return { lines, total: lines.reduce((sum, line) => sum + line.total, 0), leadDays }
+}
+
+/* ---------- The cart's journey ---------- */
+
+export const CART_STAGES = ['Sealed', 'Loaded', 'Road', 'Arrived'] as const
+export type CartStage = (typeof CART_STAGES)[number]
+
+/** The cart spends at most this many days on the road; before that it waits loaded at the merchant's. */
+const ROAD_DAYS = 3
+
+/** The day the cart leaves the merchant's yard. */
+export function departureDate(order: Pick<PurchaseOrder, 'createdDate' | 'deliveryDate'>): string {
+  const lead = Math.max(0, daysBetween(order.createdDate, order.deliveryDate))
+  return addDays(order.deliveryDate, -Math.min(ROAD_DAYS, lead))
+}
+
+/**
+ * Where the cart of a pact is: once anything has arrived it is "Arrived", from the departure day
+ * it is on the road, and before that the merchant has it loaded. "Sealed" is the starting point.
+ */
+export function cartStage(
+  order: Pick<PurchaseOrder, 'createdDate' | 'deliveryDate' | 'lines'>,
+  now: string = today(),
+): CartStage {
+  if (order.lines.some((line) => line.qtyDelivered > 0)) return 'Arrived'
+  if (now >= departureDate(order)) return 'Road'
+  if (now >= order.createdDate) return 'Loaded'
+  return 'Sealed'
+}
+
+/* ---------- Golems on the quest ---------- */
+
+export type HireState = 'Waiting' | 'Summoned' | 'Released'
+
+export function hireState(item: Pick<RequisitionItem, 'summonedOn' | 'releasedOn'>): HireState {
+  if (item.releasedOn) return 'Released'
+  if (item.summonedOn) return 'Summoned'
+  return 'Waiting'
+}
+
+/** A golem can be summoned once a merchant has it in a pact, and released once it is here. */
+export function nextHireAction(
+  type: RequisitionType,
+  item: Pick<RequisitionItem, 'status' | 'summonedOn' | 'releasedOn'>,
+): 'summon' | 'release' | null {
+  if (type !== 'Plant' || item.status !== 'Ordered') return null
+  const state = hireState(item)
+  if (state === 'Waiting') return 'summon'
+  if (state === 'Summoned') return 'release'
+  return null
 }

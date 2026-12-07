@@ -333,6 +333,12 @@
   min-width: 220px;
 }
 
+.statusExtra {
+  width: 100%;
+  max-width: 360px;
+  margin: -4px 0 12px;
+}
+
 .successIcon {
   color: var(--rb-success);
 }

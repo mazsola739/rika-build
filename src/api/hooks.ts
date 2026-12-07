@@ -1,7 +1,9 @@
 import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import * as api from './api'
-import type { AppDefaults, GrnInput, RequisitionInput } from './types'
+import type { AppDefaults, GrnInput, OrderPlacement, RequisitionInput } from './types'
+
+type CartQuery = Parameters<typeof api.listCartsOnTheWay>[0]
 
 export const keys = {
   user: ['user'] as const,
@@ -17,6 +19,8 @@ export const keys = {
   requisitionProjects: ['requisitionProjects'] as const,
   orders: (query: api.OrderQuery) => ['orders', query] as const,
   order: (number: string) => ['order', number] as const,
+  carts: (query: CartQuery) => ['carts', query] as const,
+  quotes: (requisitionId: string, itemIds: string[]) => ['quotes', requisitionId, itemIds] as const,
   grns: (query?: api.GrnQuery) => ['grns', query ?? {}] as const,
   grn: (id: string) => ['grn', id] as const,
   grnFilters: ['grnFilters'] as const,
@@ -81,6 +85,23 @@ export const useOrder = (number: string | undefined) =>
   useQuery({
     queryKey: keys.order(number ?? ''),
     queryFn: number ? () => api.getOrder(number) : skipToken,
+    retry: false,
+  })
+
+export const useCartsOnTheWay = (query: CartQuery, enabled = true) =>
+  useQuery({
+    queryKey: keys.carts(query),
+    queryFn: () => api.listCartsOnTheWay(query),
+    enabled,
+  })
+
+export const useMerchantQuotes = (requisitionId: string | undefined, itemIds: string[]) =>
+  useQuery({
+    queryKey: keys.quotes(requisitionId ?? '', itemIds),
+    queryFn:
+      requisitionId && itemIds.length > 0
+        ? () => api.getMerchantQuotes(requisitionId, itemIds)
+        : skipToken,
     retry: false,
   })
 
@@ -149,7 +170,7 @@ export function useSubmitGrn() {
       const draft = await api.saveGrnDraft(id, input)
       return api.submitGrn(draft.id)
     },
-    onSettled: () => invalidate('grns', 'grn', 'grnFilters', 'orders', 'order'),
+    onSettled: () => invalidate('grns', 'grn', 'grnFilters', 'orders', 'order', 'carts'),
   })
 }
 
@@ -158,6 +179,25 @@ export function useDeleteGrn() {
   return useMutation({
     mutationFn: (id: string) => api.deleteGrn(id),
     onSuccess: () => invalidate('grns', 'grnFilters'),
+  })
+}
+
+export function usePlaceOrder() {
+  const invalidate = useInvalidate()
+  return useMutation({
+    mutationFn: (placement: OrderPlacement) => api.placeOrder(placement),
+    onSuccess: () => invalidate('requisitions', 'requisition', 'orders', 'order', 'carts'),
+  })
+}
+
+export function useHireGolem() {
+  const invalidate = useInvalidate()
+  return useMutation({
+    mutationFn: (args: { requisitionId: string; itemId: string; action: 'summon' | 'release' }) =>
+      args.action === 'summon'
+        ? api.summonGolem(args.requisitionId, args.itemId)
+        : api.releaseGolem(args.requisitionId, args.itemId),
+    onSuccess: () => invalidate('requisitions', 'requisition'),
   })
 }
 

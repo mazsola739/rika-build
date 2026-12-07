@@ -36,7 +36,7 @@ export function OverlayRootProvider({ children }: { children: ReactNode }) {
   )
 }
 
-function Overlay({ children }: { children: ReactNode }) {
+export function Overlay({ children }: { children: ReactNode }) {
   const root = useContext(OverlayRootContext)
   return root ? createPortal(children, root) : null
 }
@@ -375,18 +375,22 @@ export function SuccessScreen({
   onPrimary,
   secondaryLabel,
   onSecondary,
+  children,
 }: {
   title: string
   primaryLabel: string
   onPrimary: () => void
   secondaryLabel: string
   onSecondary: () => void
+  /** Extra content under the title, such as the cart setting off after a pact. */
+  children?: ReactNode
 }) {
   return (
     <Overlay>
       <div className={styles.statusScreen} role="status">
         <SealCheck size={72} className={styles.successIcon} />
         <h2>{title}</h2>
+        {children && <div className={styles.statusExtra}>{children}</div>}
         <Button onClick={onPrimary}>{primaryLabel}</Button>
         <span className={styles.or}>or</span>
         <Button variant="ghost" onClick={onSecondary}>

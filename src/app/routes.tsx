@@ -7,6 +7,7 @@ import { OrderDetails } from '../features/grn/OrderDetails'
 import { OrderSearch } from '../features/grn/OrderSearch'
 import { OrderSelect } from '../features/grn/OrderSelect'
 import { LandingPage } from '../features/landing/LandingPage'
+import { OrderFromMerchant } from '../features/requisitions/OrderFromMerchant'
 import { RequisitionDetails } from '../features/requisitions/RequisitionDetails'
 import { RequisitionForm } from '../features/requisitions/RequisitionForm'
 import { RequisitionItemDetails } from '../features/requisitions/RequisitionItemDetails'
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
   { path: '/requisitions/draft/:id', element: <RequisitionForm /> },
   { path: '/requisitions/:id', element: <RequisitionDetails /> },
   { path: '/requisitions/:id/items/:itemId', element: <RequisitionItemDetails /> },
+  { path: '/requisitions/:id/order', element: <OrderFromMerchant /> },
   { path: '/grn', element: <GrnDashboard /> },
   { path: '/grn/search', element: <OrderSearch /> },
   { path: '/grn/orders', element: <OrderSelect /> },

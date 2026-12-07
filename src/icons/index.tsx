@@ -187,7 +187,49 @@ export const Owl = (props: IconProps) => (
   </Icon>
 )
 
+/**
+ * The stones of the golem, one group per part, so the summoning animation can
+ * fly them in one by one (features/requisitions/GolemRitual.tsx).
+ */
+export const golemParts = {
+  legs: (
+    <>
+      <rect x="8" y="18" width="3" height="3.5" rx="0.9" />
+      <rect x="13" y="18" width="3" height="3.5" rx="0.9" />
+    </>
+  ),
+  body: (
+    <>
+      <rect x="6.5" y="9" width="11" height="8" rx="1.6" />
+      <path d="M12.3 9.8 11 11.9l1.6 1.4-.9 1.9" />
+    </>
+  ),
+  leftArm: <rect x="2.8" y="9.6" width="2.6" height="6.4" rx="1.1" />,
+  rightArm: <rect x="18.6" y="9.6" width="2.6" height="6.4" rx="1.1" />,
+  head: <rect x="9" y="2.5" width="6" height="5" rx="1.5" />,
+  eyes: <path d="M10.9 5h.01M13.1 5h.01" />,
+}
+
+export const Golem = (props: IconProps) => (
+  <Icon {...props}>
+    {golemParts.legs}
+    {golemParts.body}
+    {golemParts.leftArm}
+    {golemParts.rightArm}
+    {golemParts.head}
+    {golemParts.eyes}
+    <Sparkle x={20.2} y={4} s={1.8} />
+  </Icon>
+)
+
 /* ---------- Tools and actions ---------- */
+
+export const CrownCoin = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M8.3 15h7.4l.8-5.2-2.7 2.1L12 8.6l-1.8 3.3-2.7-2.1z" />
+  </Icon>
+)
 
 export const MagicWand = (props: IconProps) => (
   <Icon {...props}>

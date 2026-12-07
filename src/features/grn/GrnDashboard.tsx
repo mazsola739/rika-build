@@ -16,6 +16,7 @@ import {
   useListParams,
 } from '../shared/ListControls'
 import { methodLabel, typeLabel } from '../shared/labels'
+import { CartsOnTheWay } from './CartsOnTheWay'
 import styles from './grn.module.css'
 
 const defaults = {
@@ -116,6 +117,9 @@ export function GrnDashboard() {
       }
       overlay={<Fab label="New GRN" onClick={() => navigate('/grn/search')} />}
     >
+      {query.tab === 'Open' && query.method !== 'Return' && (
+        <CartsOnTheWay supplierIds={query.supplierIds} projectIds={query.projectIds} />
+      )}
       {isLoading ? (
         <SkeletonList />
       ) : isError ? (

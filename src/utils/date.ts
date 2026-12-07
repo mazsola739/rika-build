@@ -75,6 +75,11 @@ export function addDays(isoDate: string, days: number): string {
   return toIsoDate(date)
 }
 
+/** Whole days from one ISO date to another (negative when `to` comes first). */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((fromIsoDate(to).getTime() - fromIsoDate(from).getTime()) / 86_400_000)
+}
+
 export function compareIso(a: string | null, b: string | null): number {
   return (a ?? '').localeCompare(b ?? '')
 }

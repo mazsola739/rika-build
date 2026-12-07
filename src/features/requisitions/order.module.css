@@ -1,0 +1,219 @@
+/* ---------- Ordering from merchants ---------- */
+
+.intro {
+  padding: 16px 16px 0;
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-semibold);
+  color: var(--rb-text-muted);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* Looks like the other section titles of the app. */
+.legend {
+  padding: 20px 16px 8px;
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wares {
+  background: var(--rb-surface);
+}
+
+.ware {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--rb-tap);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rb-line);
+  cursor: pointer;
+}
+
+.ware:active {
+  background: var(--rb-surface-pressed);
+}
+
+.ware:has(:focus-visible) {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: -2px;
+}
+
+.check {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--rb-field-border);
+  border-radius: 6px;
+  background: var(--rb-surface);
+  color: var(--rb-on-primary);
+}
+
+.ware[data-checked="true"] .check {
+  border-color: var(--rb-primary);
+  background: var(--rb-primary);
+}
+
+.wareText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wareTitle {
+  font-weight: var(--rb-weight-semibold);
+  color: var(--rb-text-strong);
+}
+
+.wareSub {
+  font-size: var(--rb-fs-small);
+  color: var(--rb-text-muted);
+}
+
+.note {
+  margin: 0 16px;
+  padding: 14px;
+  border: 1.5px dashed var(--rb-field-border);
+  border-radius: var(--rb-radius);
+  font-size: var(--rb-fs-small);
+  color: var(--rb-text);
+  text-align: center;
+}
+
+/* ---------- Merchant cards ---------- */
+
+.merchants {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.merchant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1.5px solid var(--rb-line);
+  border-radius: var(--rb-radius);
+  background: var(--rb-surface);
+  box-shadow: var(--rb-shadow-card);
+  cursor: pointer;
+}
+
+.merchant[data-checked="true"] {
+  border-color: var(--rb-primary-text);
+  background: var(--rb-primary-soft);
+}
+
+.merchant:has(:focus-visible) {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: 2px;
+}
+
+.merchantTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.merchantName {
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-strong);
+}
+
+.price {
+  flex: 0 0 auto;
+  font-size: var(--rb-fs-small);
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-primary-text);
+}
+
+.merchantSub {
+  font-size: var(--rb-fs-small);
+  color: var(--rb-text-muted);
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--rb-success-soft);
+  color: var(--rb-success);
+  font-size: var(--rb-fs-caption);
+  font-weight: var(--rb-weight-bold);
+}
+
+/* ---------- Basket ---------- */
+
+.basket {
+  margin: 0 16px;
+  padding: 4px 14px;
+  border-radius: var(--rb-radius);
+  background: var(--rb-surface);
+  box-shadow: var(--rb-shadow-card);
+}
+
+.basketLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.basketQty {
+  flex: 0 0 auto;
+  min-width: 40px;
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-primary-text);
+}
+
+.basketSum {
+  flex: 0 0 auto;
+  font-weight: var(--rb-weight-bold);
+  color: var(--rb-text-strong);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 12px;
+  color: var(--rb-text);
+}
+
+.total svg {
+  color: var(--rb-warning);
+}
+
+.total span {
+  flex: 1;
+  font-weight: var(--rb-weight-semibold);
+}
+
+.total strong {
+  font-size: var(--rb-fs-heading);
+  color: var(--rb-text-strong);
+}
+
+/* ---------- Success ---------- */
+
+.successLead {
+  margin-bottom: 14px;
+}

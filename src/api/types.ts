@@ -66,6 +66,9 @@ export interface RequisitionItem {
   offHireDate: string | null
   rejectionReason: string | null
   orderNumber: string | null
+  /** Golems only: the day the golem really arrived on the quest, and the day it went home. */
+  summonedOn: string | null
+  releasedOn: string | null
 }
 
 export interface Requisition {
@@ -96,6 +99,22 @@ export interface RequisitionInput {
   type: RequisitionType
   requiredDate: string | null
   items: RequisitionItemInput[]
+}
+
+/* ---------- Merchants' price lists ---------- */
+
+/** What a merchant asks for one unit of a ware (in gold crowns) and how many days the cart takes. */
+export interface MerchantOffer {
+  supplierId: string
+  itemCode: string
+  price: number
+  leadDays: number
+}
+
+export interface OrderPlacement {
+  requisitionId: string
+  itemIds: string[]
+  supplierId: string
 }
 
 /* ---------- Orders & GRN ---------- */
@@ -177,5 +196,6 @@ export interface Database {
   requisitions: Requisition[]
   orders: PurchaseOrder[]
   grns: Grn[]
-  counters: { requisition: number }
+  offers: MerchantOffer[]
+  counters: { requisition: number; order: number }
 }

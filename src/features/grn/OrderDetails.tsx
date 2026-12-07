@@ -4,6 +4,7 @@ import type { GrnMethod } from '../../api/types'
 import { Page } from '../../components/Page'
 import { Button, EmptyState, SectionTitle, SkeletonList } from '../../components/ui'
 import { ChestX } from '../../icons'
+import { CartJourney } from './CartRoad'
 import styles from './grn.module.css'
 import { MethodLane, OrderCard, OrderLineSummary } from './shared'
 
@@ -36,6 +37,14 @@ export function OrderDetails() {
         <>
           <MethodLane method={method} />
           <OrderCard order={order} />
+          {method === 'Delivery' && (
+            <>
+              <SectionTitle>The cart's journey</SectionTitle>
+              <div className={styles.journeyPanel}>
+                <CartJourney order={order} />
+              </div>
+            </>
+          )}
           <SectionTitle>Wares</SectionTitle>
           <div className={`${styles.lines} ${styles.section}`}>
             {order.lines.map((line) => (

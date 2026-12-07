@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   canDeleteRequisition,
+  cartStage,
+  departureDate,
   deriveStatus,
   isValid,
   maxForLine,
+  nextHireAction,
+  priceBasket,
   type RequisitionFormItem,
   type RequisitionFormValues,
   remainingAfter,
@@ -26,6 +30,8 @@ const item = (status: RequisitionItem['status']): RequisitionItem => ({
   offHireDate: null,
   rejectionReason: null,
   orderNumber: null,
+  summonedOn: null,
+  releasedOn: null,
 })
 
 const requisition = (statuses: RequisitionItem['status'][], isDraft = false): Requisition => ({
@@ -159,5 +165,74 @@ describe('GRN quantities', () => {
       NOW,
     )
     expect(isValid(ok)).toBe(true)
+  })
+})
+
+describe('priceBasket', () => {
+  const wares = [
+    { id: 'a', itemCode: 'AGG-001', description: 'Moonsand', unit: 'BAG', qty: 10 },
+    { id: 'b', itemCode: 'PPE-001', description: 'Helmet', unit: 'EACH', qty: 3 },
+  ]
+
+  it('adds up the lines and waits for the slowest ware', () => {
+    const basket = priceBasket(wares, [
+      { itemCode: 'AGG-001', price: 14, leadDays: 2 },
+      { itemCode: 'PPE-001', price: 3, leadDays: 4 },
+    ])
+    expect(basket?.lines.map((l) => l.total)).toEqual([140, 9])
+    expect(basket?.total).toBe(149)
+    expect(basket?.leadDays).toBe(4)
+  })
+
+  it('has no basket for a merchant missing a ware, or for no wares', () => {
+    expect(priceBasket(wares, [{ itemCode: 'AGG-001', price: 14, leadDays: 2 }])).toBeNull()
+    expect(priceBasket([], [])).toBeNull()
+  })
+})
+
+describe('cartStage', () => {
+  const line = (delivered: number): OrderLine => ({
+    lineNumber: '001',
+    itemCode: 'X',
+    description: 'X',
+    unit: 'EACH',
+    qtyOrdered: 5,
+    qtyDelivered: delivered,
+  })
+  const pact = (createdDate: string, deliveryDate: string, delivered = 0) => ({
+    createdDate,
+    deliveryDate,
+    lines: [line(delivered)],
+  })
+
+  it('waits loaded at the merchant until the last three days', () => {
+    const order = pact(NOW, '2026-06-15')
+    expect(departureDate(order)).toBe('2026-06-12')
+    expect(cartStage(order, NOW)).toBe('Loaded')
+    expect(cartStage(order, '2026-06-12')).toBe('Road')
+  })
+
+  it('goes straight on the road for a quick merchant, and stays there when late', () => {
+    expect(cartStage(pact(NOW, '2026-06-11'), NOW)).toBe('Road')
+    expect(cartStage(pact('2026-06-01', '2026-06-05'), NOW)).toBe('Road')
+  })
+
+  it('has arrived once anything was received', () => {
+    expect(cartStage(pact('2026-06-01', '2026-06-20', 1), NOW)).toBe('Arrived')
+  })
+})
+
+describe('nextHireAction', () => {
+  const golem = { status: 'Ordered' as const, summonedOn: null, releasedOn: null }
+
+  it('summons, then releases, then nothing', () => {
+    expect(nextHireAction('Plant', golem)).toBe('summon')
+    expect(nextHireAction('Plant', { ...golem, summonedOn: NOW })).toBe('release')
+    expect(nextHireAction('Plant', { ...golem, summonedOn: NOW, releasedOn: NOW })).toBeNull()
+  })
+
+  it('only works for golems in a pact', () => {
+    expect(nextHireAction('Material', golem)).toBeNull()
+    expect(nextHireAction('Plant', { ...golem, status: 'Approved' })).toBeNull()
   })
 })

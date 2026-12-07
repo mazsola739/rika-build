@@ -1,5 +1,5 @@
 import { readStored, removeStored, writeStored } from '../utils/storage'
-import { createSeed } from './seed'
+import { createSeed, DB_VERSION } from './seed'
 import type { Database } from './types'
 
 /**
@@ -17,7 +17,7 @@ let photos: Record<string, string> | null = null
 export function getDb(): Database {
   if (!db) {
     const stored = readStored<Database | null>(DB_KEY, null)
-    db = stored && stored.version === 2 ? stored : createSeed()
+    db = stored && stored.version === DB_VERSION ? stored : createSeed()
   }
   return db
 }

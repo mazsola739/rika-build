@@ -32,7 +32,17 @@ browser, so try anything; **Spellbook → Reset demo data** brings back the star
   - Sorting by created or required date, and filters for type, guild and quest. The list state is
     in the address, so the back button keeps it.
   - Details and ware details: an overall status worked out from the wares, rejection reasons and
-    pact numbers.
+    pact numbers that lead to the pact.
+- **Ordering from merchants**
+  - "Order from a merchant" on a wish scroll with blessed wares, or "Order this ware" on one of
+    them: tick the wares, compare the merchants that carry all of them by price in gold crowns
+    and by days on the road, check the basket and seal the pact.
+  - The pact gets a new number, its wares are sent by owl, and a success screen shows the cart
+    rolling off; the cart then waits under Cart arrivals for its arrival to be written down.
+- **Golems on the quest**
+  - A golem in a pact can be summoned from its ware page and released later: its stones fly
+    together and its eyes light up, or it crumbles back into pebbles. With reduced motion the
+    change is instant.
 - **New wish**
   - Guild and quest pickers with search and "last used".
   - A Provisions / Golems switch and a catalogue picker with categories.
@@ -42,7 +52,9 @@ browser, so try anything; **Spellbook → Reset demo data** brings back the star
 - **Cart arrivals**
   - Open and Sealed tabs, and finding a pact by its number, or by quest and merchant, for an
     arrival or a send-back.
-  - Pact details with the progress of every line.
+  - Carts on their way at the top of the Open tab: every pact with nothing arrived yet.
+  - Pact details with the cart's journey (Pact sealed, Loaded, On the road, Arrived) and the
+    progress of every line.
 - **Cart arrival form**
   - Reference, arrival date, and receipt and ware photos from the camera or the gallery.
   - A "Complete" or "Partial" quantity for each line, limited by what is outstanding or has
@@ -60,7 +72,7 @@ browser, so try anything; **Spellbook → Reset demo data** brings back the star
 
 ## Design
 
-My own design: the screens, the star-dust infinity logo and a set of fairy-tale line icons (45 of
+My own design: the screens, the star-dust infinity logo and a set of fairy-tale line icons (47 of
 them, as SVG files in [`design/icons`](design/icons)). The blue castle-building picture of the
 landing page was made with AI.
 One colour palette comes from the unicorn and butterfly pictures: wing blues, mane indigo, horn

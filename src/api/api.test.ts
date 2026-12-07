@@ -95,3 +95,82 @@ describe('GRN', () => {
     expect(orders.map((o) => o.number)).toContain('71560')
   })
 })
+
+describe('ordering from merchants', () => {
+  const blessedIds = ['ri-20', 'ri-21', 'ri-22']
+
+  it('only offers merchants that carry every chosen ware, the cheapest first', async () => {
+    const quotes = await api.getMerchantQuotes('r-11', blessedIds)
+    expect(quotes.map((q) => q.supplier.name)).toEqual(['Moonstone Mortar Co', 'Gnome Brickworks'])
+    const [first] = quotes
+    expect(first?.lines).toHaveLength(3)
+    expect(first?.total).toBe(first?.lines.reduce((sum, line) => sum + line.total, 0))
+    expect((first?.deliveryDate ?? '') > today()).toBe(true)
+  })
+
+  it('seals a pact: a new pact number, the wares sent by owl, the cart on its way', async () => {
+    const order = await api.placeOrder({
+      requisitionId: 'r-11',
+      itemIds: ['ri-20', 'ri-22'],
+      supplierId: 's-01',
+    })
+    expect(order.number).toBe('71621')
+    expect(order.supplier.name).toBe('Gnome Brickworks')
+    expect(
+      order.lines.map((l) => [l.lineNumber, l.itemCode, l.qtyOrdered, l.qtyDelivered]),
+    ).toEqual([
+      ['001', 'AGG-001', 10, 0],
+      ['002', 'PPE-001', 12, 0],
+    ])
+
+    const requisition = await api.getRequisition('r-11')
+    const byId = Object.fromEntries(requisition.items.map((i) => [i.id, i]))
+    expect(byId['ri-20']).toMatchObject({ status: 'Ordered', orderNumber: '71621' })
+    expect(byId['ri-21']).toMatchObject({ status: 'Approved', orderNumber: null })
+
+    const carts = await api.listCartsOnTheWay({ supplierIds: [], projectIds: [] })
+    expect(carts[0]?.number).toBe('71621')
+    const found = await api.searchOrders({
+      companyId: 'c-02',
+      method: 'Delivery',
+      orderNumber: '71621',
+    })
+    expect(found).toHaveLength(1)
+
+    const next = await api.placeOrder({
+      requisitionId: 'r-11',
+      itemIds: ['ri-21'],
+      supplierId: 's-05',
+    })
+    expect(next.number).toBe('71622')
+  })
+
+  it('refuses wares that are not blessed, and merchants that lack a ware', async () => {
+    await expect(
+      api.placeOrder({ requisitionId: 'r-3', itemIds: ['ri-7'], supplierId: 's-04' }),
+    ).rejects.toThrow(/blessed/)
+    await expect(
+      api.placeOrder({ requisitionId: 'r-11', itemIds: blessedIds, supplierId: 's-02' }),
+    ).rejects.toThrow(/does not carry/)
+    await api.placeOrder({ requisitionId: 'r-11', itemIds: ['ri-20'], supplierId: 's-01' })
+    await expect(
+      api.placeOrder({ requisitionId: 'r-11', itemIds: ['ri-20'], supplierId: 's-01' }),
+    ).rejects.toThrow(/blessed/)
+  })
+})
+
+describe('golems', () => {
+  it('summons an ordered golem and then releases it', async () => {
+    const summoned = await api.summonGolem('r-2', 'ri-4')
+    expect(summoned.items.find((i) => i.id === 'ri-4')?.summonedOn).toBe(today())
+    await expect(api.summonGolem('r-2', 'ri-4')).rejects.toThrow(/summoned/)
+
+    const released = await api.releaseGolem('r-2', 'ri-4')
+    expect(released.items.find((i) => i.id === 'ri-4')?.releasedOn).toBe(today())
+    await expect(api.releaseGolem('r-2', 'ri-4')).rejects.toThrow(/released/)
+  })
+
+  it('does not summon a golem that is only blessed', async () => {
+    await expect(api.summonGolem('r-10', 'ri-18')).rejects.toThrow()
+  })
+})

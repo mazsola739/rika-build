@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useDeleteRequisition, useRequisition } from '../../api/hooks'
-import { canDeleteRequisition, deriveStatus } from '../../api/logic'
+import { canDeleteRequisition, canOrderItem, deriveStatus, hireState } from '../../api/logic'
 import {
   ActionSheet,
   BusyScreen,
@@ -10,10 +10,17 @@ import {
   useNotify,
 } from '../../components/overlays'
 import { HeaderAction, Page } from '../../components/Page'
-import { DetailList, DetailRow, Pill, SectionTitle, SkeletonList } from '../../components/ui'
+import {
+  Button,
+  DetailList,
+  DetailRow,
+  Pill,
+  SectionTitle,
+  SkeletonList,
+} from '../../components/ui'
 import { ThreeStars, VineRight } from '../../icons'
 import { formatLong } from '../../utils/date'
-import { derivedStatusLabel, itemStatusLabel, typeLabel } from '../shared/labels'
+import { derivedStatusLabel, hireStateLabel, itemStatusLabel, typeLabel } from '../shared/labels'
 import { derivedStatusTone, itemStatusTone } from './RequisitionCard'
 import styles from './requisitions.module.css'
 
@@ -46,6 +53,7 @@ export function RequisitionDetails() {
   }
 
   const status = deriveStatus(requisition)
+  const blessedCount = requisition.items.filter(canOrderItem).length
   const { project } = requisition
   const address = [...project.address, project.postcode].filter(Boolean).join(', ')
 
@@ -74,6 +82,13 @@ export function RequisitionDetails() {
           <HeaderAction label="More actions" onClick={menu.open}>
             <ThreeStars size={24} />
           </HeaderAction>
+        )
+      }
+      footer={
+        blessedCount > 0 && (
+          <Button block onClick={() => navigate(`/requisitions/${requisition.id}/order`)}>
+            Order from a merchant
+          </Button>
         )
       }
     >
@@ -113,8 +128,11 @@ export function RequisitionDetails() {
               <span className={styles.itemText}>
                 <span className={styles.itemTitle}>{item.description}</span>
                 <span className={styles.itemSub}>{item.info ?? 'N/A'}</span>
-                <span>
+                <span className={styles.pills}>
                   <Pill tone={itemStatusTone[item.status]}>{itemStatusLabel[item.status]}</Pill>
+                  {requisition.type === 'Plant' && hireState(item) !== 'Waiting' && (
+                    <Pill tone="accent">{hireStateLabel[hireState(item)]}</Pill>
+                  )}
                 </span>
               </span>
               <VineRight size={20} color="var(--rb-icon)" />

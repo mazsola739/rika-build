@@ -6,6 +6,7 @@ import type {
   Grn,
   ItemCategory,
   ItemStatus,
+  MerchantOffer,
   OrderLine,
   Project,
   PurchaseOrder,
@@ -155,12 +156,36 @@ const suppliers: Supplier[] = [
     postcode: 'MQ4 7MM',
   },
   {
+    id: 's-06',
+    workspaceId: 'ws-north',
+    code: 'HIR06',
+    name: 'Stonewhistle Golem Stables',
+    address: ['Pebble Row', 'Whistling Crags'],
+    postcode: 'WC5 3SG',
+  },
+  {
+    id: 's-07',
+    workspaceId: 'ws-north',
+    code: 'TMB07',
+    name: 'Willowwhisper Sawyers',
+    address: ['Riverbend Mill'],
+    postcode: 'RM8 2WS',
+  },
+  {
     id: 's-11',
     workspaceId: 'ws-south',
     code: 'BLD11',
     name: 'Mermaid Cove Supplies',
     address: ['Coral Dock'],
     postcode: 'CD1 1MC',
+  },
+  {
+    id: 's-12',
+    workspaceId: 'ws-south',
+    code: 'BLD12',
+    name: 'Coral Reef Traders',
+    address: ['Shell Market', 'Low Tide Quay'],
+    postcode: 'LT2 6CR',
   },
 ]
 
@@ -311,6 +336,56 @@ function catalogItem(code: string): CatalogItem {
   return item
 }
 
+/* ---------- Merchants' price lists ---------- */
+
+/** A fair price for one unit of each ware, in gold crowns; every merchant adds its own twist. */
+const basePrice: Record<string, number> = {
+  'AGG-001': 14,
+  'AGG-002': 11,
+  'AGG-010': 4,
+  'TIM-001': 6,
+  'TIM-004': 9,
+  'TIM-007': 5,
+  'STL-002': 7,
+  'STL-010': 12,
+  'STL-021': 8,
+  'PPE-001': 3,
+  'PPE-004': 2,
+  'PPE-009': 2,
+  'PLT-001': 45,
+  'PLT-002': 60,
+  'PLT-010': 38,
+  'PLT-011': 30,
+  'PLT-020': 18,
+  'PLT-021': 15,
+}
+
+/** Which wares each merchant carries (by code prefix), how dear it is and how fast its carts are. */
+const priceLists: { supplierId: string; carries: string[]; factor: number; leadDays: number }[] = [
+  { supplierId: 's-01', carries: ['AGG', 'PPE'], factor: 1, leadDays: 3 },
+  { supplierId: 's-02', carries: ['STL', 'PPE'], factor: 1.15, leadDays: 1 },
+  { supplierId: 's-03', carries: ['PLT'], factor: 1, leadDays: 2 },
+  { supplierId: 's-04', carries: ['TIM', 'STL-021'], factor: 0.95, leadDays: 4 },
+  { supplierId: 's-05', carries: ['AGG', 'STL', 'PPE'], factor: 0.9, leadDays: 5 },
+  { supplierId: 's-06', carries: ['PLT'], factor: 1.2, leadDays: 1 },
+  { supplierId: 's-07', carries: ['TIM'], factor: 1.1, leadDays: 2 },
+  { supplierId: 's-11', carries: ['AGG', 'TIM', 'STL', 'PPE', 'PLT'], factor: 1, leadDays: 2 },
+  { supplierId: 's-12', carries: ['AGG', 'TIM', 'STL', 'PPE'], factor: 0.92, leadDays: 4 },
+]
+
+function buildOffers(): MerchantOffer[] {
+  return priceLists.flatMap(({ supplierId, carries, factor, leadDays }) =>
+    catalog
+      .filter((item) => carries.some((prefix) => item.code.startsWith(prefix)))
+      .map((item) => ({
+        supplierId,
+        itemCode: item.code,
+        price: Math.max(1, Math.round((basePrice[item.code] ?? 10) * factor)),
+        leadDays,
+      })),
+  )
+}
+
 function reqItem(
   id: string,
   code: string,
@@ -331,6 +406,8 @@ function reqItem(
     offHireDate: null,
     rejectionReason: null,
     orderNumber: null,
+    summonedOn: null,
+    releasedOn: null,
     ...extra,
   }
 }
@@ -374,6 +451,7 @@ function buildRequisitions(): Requisition[] {
           onHireDate: addDays(t, -10),
           offHireDate: addDays(t, 18),
           orderNumber: '71563',
+          summonedOn: addDays(t, -10),
         }),
         reqItem('ri-4', 'PLT-002', 2, 'Ordered', {
           onHireDate: addDays(t, -10),
@@ -460,6 +538,43 @@ function buildRequisitions(): Requisition[] {
           offHireDate: addDays(t, 10),
         }),
         reqItem('ri-15', 'PLT-021', 1, 'Pending', { onHireDate: addDays(t, 3), offHireDate: null }),
+      ],
+    },
+    {
+      ...base,
+      id: 'r-10',
+      number: 'W-10436',
+      companyId: 'c-01',
+      projectId: 'p-101',
+      type: 'Plant',
+      requiredDate: null,
+      createdDate: addDays(t, -1),
+      isDraft: false,
+      items: [
+        reqItem('ri-18', 'PLT-001', 1, 'Approved', {
+          onHireDate: addDays(t, 4),
+          offHireDate: addDays(t, 25),
+        }),
+        reqItem('ri-19', 'PLT-010', 1, 'Approved', {
+          onHireDate: addDays(t, 4),
+          offHireDate: null,
+        }),
+      ],
+    },
+    {
+      ...base,
+      id: 'r-11',
+      number: 'W-10438',
+      companyId: 'c-02',
+      projectId: 'p-202',
+      type: 'Material',
+      requiredDate: addDays(t, 8),
+      createdDate: t,
+      isDraft: false,
+      items: [
+        reqItem('ri-20', 'AGG-001', 10, 'Approved'),
+        reqItem('ri-21', 'AGG-010', 30, 'Approved'),
+        reqItem('ri-22', 'PPE-001', 12, 'Approved'),
       ],
     },
     {
@@ -816,9 +931,12 @@ function buildGrns(): Grn[] {
   ]
 }
 
+/** Bump it when the shape of the data changes: visitors with an older copy get the new seed. */
+export const DB_VERSION = 3
+
 export function createSeed(): Database {
   return {
-    version: 2,
+    version: DB_VERSION,
     user: {
       firstName: 'Pebble',
       lastName: 'Moonmortar',
@@ -834,6 +952,7 @@ export function createSeed(): Database {
     requisitions: buildRequisitions(),
     orders: buildOrders(),
     grns: buildGrns(),
-    counters: { requisition: 10440 },
+    offers: buildOffers(),
+    counters: { requisition: 10440, order: 71620 },
   }
 }
