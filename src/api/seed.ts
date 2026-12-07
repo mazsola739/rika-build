@@ -416,7 +416,7 @@ function buildRequisitions(): Requisition[] {
   const t = today()
   const base = {
     workspaceId: 'ws-north',
-    createdBy: 'Pebble Moonmortar',
+    createdBy: 'Rika Rainbow Dash',
   }
   return [
     {
@@ -932,14 +932,14 @@ function buildGrns(): Grn[] {
 }
 
 /** Bump it when the shape of the data changes: visitors with an older copy get the new seed. */
-export const DB_VERSION = 3
+export const DB_VERSION = 4
 
 export function createSeed(): Database {
   return {
     version: DB_VERSION,
     user: {
-      firstName: 'Pebble',
-      lastName: 'Moonmortar',
+      firstName: 'Rika',
+      lastName: 'Rainbow Dash',
       email: 'demo@rika-build.app',
       organisation: 'RikaBuild',
     },
