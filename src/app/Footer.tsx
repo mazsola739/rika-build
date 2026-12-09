@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ContactDialog } from '../components/ContactDialog'
-import { PORTFOLIO_URL, REPO_URL } from '../site'
+import { PORTFOLIO_URL, REPO_URL, SUPPORT_URL } from '../site'
 import styles from './Footer.module.css'
 
 /**
@@ -21,6 +21,10 @@ export function Footer() {
         {' · '}
         <a href={REPO_URL} target="_blank" rel="noreferrer" className={styles.link}>
           GitHub<span className={styles.srOnly}> (opens in a new tab)</span>
+        </a>
+        {' · '}
+        <a href={SUPPORT_URL} target="_blank" rel="noreferrer" className={styles.link}>
+          Sponsor me<span className={styles.srOnly}> (opens in a new tab)</span>
         </a>
         {' · '}
         <button type="button" className={styles.link} onClick={() => setContactOpen(true)}>

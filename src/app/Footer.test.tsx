@@ -29,6 +29,10 @@ describe('footer', () => {
       'href',
       'https://github.com/mazsola739/rika-build',
     )
+    expect(screen.getByRole('link', { name: /^Sponsor me/ })).toHaveAttribute(
+      'href',
+      'https://mazsola739.github.io/mazsola739/support/',
+    )
   })
 
   it('sends a message from the Contact me window', async () => {

@@ -140,6 +140,11 @@ bun run dev
 Every push to `main` is linted, type checked, tested, built and published to GitHub Pages by
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
+## Support
+
+If this castle helps you build something, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄
+(GitHub Sponsors). Six hundred years late, but grateful on time.
+
 ## License
 
 The code is under the [MIT License](LICENSE). The background picture of the landing page
